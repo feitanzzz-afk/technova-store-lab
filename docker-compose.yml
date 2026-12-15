@@ -1,0 +1,46 @@
+services:
+  db:
+    image: ghcr.io/feitanzzz-afk/technova-db:1.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_Techn0va_2024
+      MYSQL_DATABASE: technova
+      MYSQL_USER: technova
+      MYSQL_PASSWORD: technova
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot_Techn0va_2024"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - technova
+
+  internal-api:
+    image: ghcr.io/feitanzzz-afk/technova-internal-api:1.0
+    expose:
+      - "80"
+    networks:
+      - technova
+    restart: unless-stopped
+
+  web:
+    image: ghcr.io/feitanzzz-afk/technova-web:1.0
+    environment:
+      DB_HOST: db
+      DB_NAME: technova
+      DB_USER: technova
+      DB_PASS: technova
+      JWT_SECRET: secret
+      INTERNAL_API: http://internal-api
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - technova
+    restart: unless-stopped
+
+networks:
+  technova:
+    driver: bridge
