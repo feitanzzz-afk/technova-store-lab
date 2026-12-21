@@ -79,7 +79,7 @@ Cualquier otra credencial que necesites deberás obtenerla por tus propios medio
 
 ## 6. Duración
 
-Dispones de **2 a 3 horas** para la auditoría. Administra tu tiempo: prioriza profundidad y calidad
+Dispones de **1 a 1:30 horas** para la auditoría. Administra tu tiempo: prioriza profundidad y calidad
 de evidencia sobre cantidad de hallazgos.
 
 ## 7. Entregable
